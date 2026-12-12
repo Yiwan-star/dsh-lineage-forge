@@ -1,0 +1,68 @@
+{
+  "name": "dsh-lineage-forge",
+  "dist-tags": {
+    "latest": "0.6.1"
+  },
+  "versions": {
+    "0.6.1": {
+      "name": "dsh-lineage-forge",
+      "version": "0.6.1",
+      "type": "module",
+      "description": "逻辑谱系 · 发散推演台 —— 反迎合的连续长流程推理工作台：3D 逻辑谱系图 + 人类与多 AI 子个体共同一致性检验。",
+      "exports": {
+        ".": "./index.js",
+        "./client": "./client.js",
+        "./icon": "./icon.svg",
+        "./locale/en.json": "./locale/en.json",
+        "./locale/zh.json": "./locale/zh.json"
+      },
+      "files": [
+        "index.js",
+        "client.js",
+        "icon.svg",
+        "locale",
+        "cordis.patch.yml",
+        "README.md",
+        "market"
+      ],
+      "license": "MIT",
+      "keywords": [
+        "dsh",
+        "dsh-plugin",
+        "lineage",
+        "reasoning",
+        "anti-sycophancy",
+        "human-in-the-loop",
+        "logic-graph",
+        "multi-agent"
+      ],
+      "dsh": {
+        "bundle": {
+          "patch": "./cordis.patch.yml"
+        },
+        "client": {
+          "platform": "web",
+          "immediately": true,
+          "inject": [
+            "@deepseek-ai/dsh-client-ui-conversation",
+            "@deepseek-ai/dsh-client-ui-sidebar-right"
+          ]
+        },
+        "engines": {
+          "dsh": ">=0.2.2-rc.3"
+        }
+      },
+      "dist": {
+        "tarball": "http://127.0.0.1:8823/dsh-lineage-forge/-/dsh-lineage-forge-0.6.1.tgz",
+        "shasum": "34b9a4f4c38234ea2c189883b5f43c30fc31c858",
+        "integrity": "sha512-/MKXC4eLTxOO9Bwu4z/rqpcslvKkdDV2rPVPrYQzVsfIDt1WrVoL/mSF3EGd23OirsMUj5FSPOOSG8VGSolZCw=="
+      }
+    }
+  },
+  "time": {
+    "created": "2026-12-12T12:12:54.598Z",
+    "modified": "2026-12-12T12:12:54.599Z",
+    "0.6.1": "2026-12-12T12:12:54.599Z"
+  },
+  "_id": "dsh-lineage-forge"
+}

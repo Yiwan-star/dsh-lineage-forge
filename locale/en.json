@@ -1,0 +1,26 @@
+{
+  "lineageForge": {
+    "title": "Logic Lineage",
+    "guide": {
+      "open": "Logic Lineage · Divergence Bench",
+      "description": "3D logic lineage graph: a node enters the graph only when the human and several AI child agents pass the consistency check together."
+    },
+    "tabs": {
+      "work": "Deduce",
+      "half": "Half-thought",
+      "check": "Self-check",
+      "score": "Score"
+    },
+    "actions": {
+      "draft": "Generate injection",
+      "explain": "Re-explain and regenerate",
+      "dispatch": "Approve and dispatch",
+      "review": "Re-audit",
+      "rewrite": "Order one rewrite",
+      "commit": "Pass together · write to graph",
+      "reject": "Human reject",
+      "selfCheck": "Run self-check now",
+      "halfBaked": "Record half-thought"
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "lineageForge": {
+    "title": "逻辑谱系",
+    "guide": {
+      "open": "逻辑谱系 · 发散推演台",
+      "description": "3D 逻辑谱系图：人类 + 多个 AI 子个体共同通过一致性检验的节点才写入谱系图。"
+    },
+    "tabs": {
+      "work": "推演",
+      "half": "半截推理",
+      "check": "自检",
+      "score": "记分"
+    },
+    "actions": {
+      "draft": "生成注入文本",
+      "explain": "二次解释并重生成",
+      "dispatch": "审核通过 · 派发子个体",
+      "review": "重新审计",
+      "rewrite": "责令重写一次",
+      "commit": "共同通过 · 写入谱系图",
+      "reject": "人类打回",
+      "selfCheck": "立即自检",
+      "halfBaked": "记录半截推理"
+    }
+  }
+}

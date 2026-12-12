@@ -1,0 +1,10 @@
+- insert:
+    - id: lineage-forge
+      name: '@local/lineage-forge'
+      config:
+        defaultChildren: 2
+        maxChildren: 5
+        sycophancyThreshold: 0.5
+        rewriteLimit: 1
+        selfCheckIntervalDays: 7
+        frontierProbe: true
