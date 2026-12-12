@@ -56,12 +56,16 @@ createServer(async (request, response) => {
     if (await send(response, join(root, 'registry', `${packument[1]}.json`), 'application/json')) return
   }
 
-  const target = normalize(join(root, path === '/' ? '/index.json' : path))
+  // /index.json serves the LOCAL index (npm + this registry) so a self-test install keeps
+  // working even after market/index.json is re-pointed at the published git source.
+  const wantsIndex = path === '/' || path === '/index.json'
+  const mapping = wantsIndex ? 'index.local.json' : path
+  const target = normalize(join(root, mapping))
   if (!target.startsWith(root)) {
     response.writeHead(403).end('forbidden')
     return
   }
-  if (await send(response, target)) return
+  if (await send(response, target, wantsIndex ? 'application/json' : undefined)) return
   response.writeHead(404).end('not found')
 }).listen(port, '127.0.0.1', () => {
   console.log(`market + registry served at http://127.0.0.1:${port}/ (root ${root})`)

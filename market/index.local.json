@@ -1,0 +1,108 @@
+{
+  "format": 1,
+  "title": {
+    "en": "Lineage Forge — reasoning market",
+    "zh": "逻辑谱系 · 推演台插件源"
+  },
+  "description": {
+    "en": "A DSH plugin index for anti-sycophancy long-horizon reasoning: 3D lineage graphs, human-in-the-loop node gates, multi-child consistency checks.",
+    "zh": "面向反迎合长流程推理的 DSH 插件索引：3D 逻辑谱系图、人类与多子个体共同一致性检验、半截推理与自检。"
+  },
+  "metadata": {
+    "categories": {
+      "reasoning": {
+        "title": {
+          "en": "Reasoning",
+          "zh": "逻辑推演"
+        }
+      },
+      "workflow": {
+        "title": {
+          "en": "Workflow",
+          "zh": "流程工具"
+        }
+      }
+    },
+    "labels": {
+      "human-in-the-loop": {
+        "title": {
+          "en": "Human in the loop",
+          "zh": "人类在环"
+        }
+      },
+      "anti-sycophancy": {
+        "title": {
+          "en": "Anti-sycophancy",
+          "zh": "反迎合"
+        }
+      },
+      "multi-agent": {
+        "title": {
+          "en": "Multi-agent",
+          "zh": "多子个体"
+        }
+      }
+    },
+    "sortKeys": {
+      "quality": {
+        "title": {
+          "en": "Curated quality",
+          "zh": "人工评级"
+        },
+        "order": "desc"
+      }
+    }
+  },
+  "plugins": [
+    {
+      "name": "dsh-lineage-forge",
+      "title": {
+        "en": "Lineage Forge",
+        "zh": "逻辑谱系推演台"
+      },
+      "description": {
+        "en": "Write a claim as \"because A, therefore B\"; the host drafts the injection text, you review it, child agents attack it, and only a node that you and every child pass is written into a 3D lineage graph. Nodes keep per-actor pass rings, so a human-forced node shows which ring is missing.",
+        "zh": "人类写「因为 A 所以推论 B」，父 AI 生成注入文本供人类复核，多子个体并行攻击；只有人类与全部子个体共同通过的节点才写入 3D 谱系图。节点保留逐 actor 判定环，人类强行通过时缺失的那一环一眼可见。"
+      },
+      "author": "YG",
+      "icon": "icon.svg",
+      "homepage": "https://github.com/YG/dsh-lineage-forge",
+      "repository": {
+        "url": "https://github.com/YG/dsh-lineage-forge"
+      },
+      "metadata": {
+        "category": "reasoning",
+        "keywords": [
+          "lineage",
+          "reasoning",
+          "anti-sycophancy",
+          "human-in-the-loop",
+          "logic-graph",
+          "逻辑谱系",
+          "反迎合"
+        ],
+        "labels": [
+          "human-in-the-loop",
+          "anti-sycophancy",
+          "multi-agent"
+        ],
+        "sortKeys": {
+          "quality": 80
+        }
+      },
+      "versions": [
+        {
+          "version": "0.6.1",
+          "publishTimestamp": 1797077900,
+          "source": {
+            "type": "npm",
+            "registry": "http://127.0.0.1:8823"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.3"
+          }
+        }
+      ]
+    }
+  ]
+}

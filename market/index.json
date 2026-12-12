@@ -93,9 +93,11 @@
       "versions": [
         {
           "version": "0.6.1",
-          "publishTimestamp": 1797077234,
+          "publishTimestamp": 1797078508,
           "source": {
-            "type": "npm"
+            "type": "git",
+            "url": "https://github.com/Yiwan-star/dsh-lineage-forge",
+            "commit": "6eb2b6491f27973acea907d894caad1ae5c1c39b"
           },
           "engines": {
             "dsh": ">=0.2.2-rc.3"
