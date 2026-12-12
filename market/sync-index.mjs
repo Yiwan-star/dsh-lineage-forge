@@ -59,6 +59,7 @@ plugin.versions.sort((left, right) => {
   }
   return 0
 })
+plugin.latest = plugin.versions[0].version
 
 writeFileSync(outFile, `${JSON.stringify(index, null, 2)}\n`, 'utf8')
 console.log(JSON.stringify({ ok: true, name, version, versions: plugin.versions.map(entry => entry.version) }))
