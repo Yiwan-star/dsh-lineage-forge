@@ -225,20 +225,39 @@ lineage-forge-plugin/
 | `market/validate-index.mjs` | 调 DSH 自带官方校验器 `parseMarketIndex` 验证索引 |
 | `market/prepare-publish.ps1` | 改成可公开发布的包形态并 `npm pack`，**不发布**，跑完还原 `package.json` |
 | `market/publish-npm.ps1` | 检查登录 → `npm publish` → 同步索引 → 校验索引（一条命令走完发布闭环） |
-| `market/sync-index.mjs` | 把 `plugins[0].name` 与版本写回 `index.json`，`publishTimestamp` 取当前时间 |
+| `market/sync-index.mjs` | 把 `plugins[0].name` 与版本写回索引，`publishTimestamp` 取当前时间；支持 `--registry`（npm 源）、`--git-url`/`--commit`（git 源）、`--out`（写到另一份索引） |
+| `market/build-packument.mjs` | 从 tarball 生成 npm packument（`shasum`/`integrity`），配合 `serve.mjs` 当一个最小 npm registry |
+| `market/push-github.ps1` | 推仓库 → 取 HEAD SHA → 把索引切成 `{type:'git'}` → 校验 → 打印索引地址 |
 | `market/README.md` | 托管 / 发布 / 约束的完整说明 |
 
-已验证（本机 DSH 0.2.2-rc.3）：
+**已发布**（2026-12-12）：https://github.com/Yiwan-star/dsh-lineage-forge （public，`main`，首提交 `6eb2b64`）
 
-- `node market/validate-index.mjs market/index.json http://127.0.0.1:8823/index.json` → `ok:true`，相对 icon 解析成 `http://127.0.0.1:8823/icon.svg`，安装参数 `dsh-lineage-forge@0.6.1`。
-- 启用 `@deepseek-ai/dsh-experimental-plugin-market-bundle` 后，「插件 → 发现 → 索引源」添加 `http://127.0.0.1:8823/index.json`，卡片按索引渲染：索引标题做页头、`categories` 成筛选行、`labels` 成标签、`publishTimestamp` 成日期（见 `docs/market-discover.png`）。
-- `market/prepare-publish.ps1` 跑通，产出 `dist/dsh-lineage-forge-0.6.1.tgz`（14 个文件，49.2 KiB），`package.json` 原样还原（`@local/lineage-forge` 的 link 安装不受影响）。
+公网索引地址（按国内可达性排序，实测于本机 node 直连）：
+
+| 地址 | 实测 |
+|---|---|
+| `https://gcore.jsdelivr.net/gh/Yiwan-star/dsh-lineage-forge@main/market/index.json` | 200 / 812 ms **（推荐）** |
+| `https://fastly.jsdelivr.net/gh/Yiwan-star/dsh-lineage-forge@main/market/index.json` | 200 / 2990 ms |
+| `https://gh-proxy.com/https://raw.githubusercontent.com/Yiwan-star/dsh-lineage-forge/main/market/index.json` | 200 / 4674 ms |
+| `https://cdn.jsdelivr.net/...` | `ECONNRESET`（被重置，别用） |
+| `https://raw.githubusercontent.com/...` | `ENOTFOUND`（DNS 污染） |
+
+验证过（本机 DSH 0.2.2-rc.3）：
+
+- `node market/validate-index.mjs market/index.json <base>` → `ok:true`，相对 icon 正解，安装参数正确。
+- 「插件 → 发现 → 索引源」添加索引地址后，卡片按索引渲染：索引标题做页头、`categories` 成筛选行、`labels` 成标签、`publishTimestamp` 成日期（`docs/market-public.png` 是公网源，`docs/market-discover.png` 是本机源）。
+- 本地 registry 路线不需要任何账号即可真装：`npm view dsh-lineage-forge version --registry=http://127.0.0.1:8823` → `0.6.1`；`npm install dsh-lineage-forge@0.6.1 --registry=http://127.0.0.1:8823` → `added 1 package`，exports 齐全。
+
+两份索引，别搞混：
+
+- `market/index.json` —— 对外发布，`source` 是 `{"type":"git","url":"https://github.com/Yiwan-star/dsh-lineage-forge","commit":"6eb2b64…"}`。安装走 `git clone` + 指定 commit。
+- `market/index.local.json` —— 本机自测，`source` 是 `{"type":"npm","registry":"http://127.0.0.1:8823"}`。`serve.mjs` 的 `/index.json` 固定返回这一份，所以对外索引改来改去不会破坏自测。
 
 发布前必须知道的三条：
 
-1. **索引里的 `name` 与真实包名必须一致**。现在本机装的是 `@local/lineage-forge`（`link:` 安装），索引条目写的是 `dsh-lineage-forge`；要让「安装」按钮真正可用，得先 `npm publish`（或把 `source` 换成固定 commit 的 `git`），否则只能浏览不能装。
-2. **`source` 只有两种**：`{type:'npm'}` 或 `{type:'git',url,commit}`，没有 tarball/zip 来源。
-3. **同一个包名不要既有 link 安装又有市场安装**，按包名去重会互相顶掉。
+1. **索引里的 `name` 与真实包名必须一致**。本机装的是 `@local/lineage-forge`（`link:` 安装），索引写的是 `dsh-lineage-forge`；装市场版之前先禁用 link 版，否则 `lineage_forge` 工具重名。
+2. **`source` 只有两种**：`{type:'npm'}`（可带 `registry`）或 `{type:'git',url,commit}`，没有 tarball/zip 来源。
+3. **`git` 源的 `commit` 必须是 40 位 SHA**，不能写 `main` —— 否则同一版本可能装到不同代码。
 
 本地开发闭环：
 
@@ -248,10 +267,17 @@ node serve.mjs 8823 .
 # 插件 → 发现 → 索引源 → 添加 http://127.0.0.1:8823/index.json
 ```
 
-一键发布（需先 `npm login`）：
+推到 GitHub 并切索引（需要一次能对该仓库认证）：
+
+```powershell
+cd market
+./push-github.ps1 -Repo https://github.com/Yiwan-star/dsh-lineage-forge.git
+```
+
+npm 路线（需 `npm login`，本机目前没登录）：
 
 ```powershell
 cd market
 ./publish-npm.ps1
-# 未登录会停下并提示 npm login；登录后重跑即 publish → 同步索引 → 校验索引
 ```
+
